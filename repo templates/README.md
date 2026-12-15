@@ -1,4 +1,4 @@
-# nanoFramework v2 README templates: guide for AI agents
+# .NET nanoFramework v2 README templates: guide for AI agents
 
 This folder holds the v2 README pattern for .NET nanoFramework library repos. Use it when you create a README for a new repo or update the README of an existing one. Each library repo has two text files that ship inside its NuGet package(s):
 
@@ -69,7 +69,7 @@ The reasoning behind the pattern is in the proposal doc "nanoFramework v2 README
 2. Sort the existing content:
    - **Keep, under the template's headings:** description of the library, usage examples, compatibility tables, notes about differences from .NET.
    - **Replace:** the "Welcome to the ... repository" title (the H1 is the package ID), the logo image and horizontal rule at the top, the Build status table (replaced by the Packages table), and the old footer (Feedback, Credits, License, Code of Conduct, .NET Foundation, replaced by the managed footer block).
-   - **Move out:** repo-only material such as building from source, unit-test setup, vstest command lines and folder structure. Move it to the repo's `CONTRIBUTING.md` (or `docs/`) and link to it from the Contributing paragraph. Do not delete it.
+   - **Take out:** repo-only material such as building from source, unit-test setup, vstest command lines and folder structure doesn't belong in a package README. Do not create a `CONTRIBUTING.md` or any other new file for it: contributing is covered by the guide on docs.nanoframework.net, which the footer links to. List what you removed in the PR description so the maintainers can decide where it goes.
    - **Convert:** relative links to absolute, `> [!NOTE]` alerts to `> **Note:**`, HTML to Markdown.
 3. If the README is empty between the build table and the footer, add at least a pitch and a Quick start. Ask for help rather than inventing API details.
 4. A **deprecated** package replaces its body with a single `> **Deprecated:** ...` line naming the replacement. Keep the header and footer.
@@ -129,15 +129,17 @@ Then check by eye:
 - The H1 is the main package ID. Every package ID in the nuspecs is in the Packages table.
 - Every badge and link URL has its placeholders replaced and uses the right branch (`main` in the Stable cell, `develop` in the Preview cell).
 - The Quick start code compiles against the library's real API.
-- Nothing from the old README was dropped without being moved (repo-only content is in `CONTRIBUTING.md`).
+- Everything removed from the old README (repo-only content included) is listed in the PR description.
 
-## PR description
+## Pull request
 
-Open the PR against `develop`. State briefly:
-
-- New README or update.
-- Placeholders you couldn't fill, with where you looked.
-- Content you moved to `CONTRIBUTING.md`.
-- Anything in the template that didn't fit this library.
+- **Follow the repo's PR template strictly.** If the repo has none, use the organization-wide template (the `.github` repo of the nanoframework org). Fill in every section and checkbox it asks for; don't delete sections or replace the template with your own text.
+- **Target `develop`**, unless you were told to use another branch.
+- Add what the template doesn't cover, in the place it provides for notes:
+  - New README or update.
+  - Placeholders you couldn't fill, with where you looked.
+  - Content you removed from the old README.
+  - Anything in the template that didn't fit this library.
+- Don't add files beyond `README.md`, `assets/readme.txt` and any nuspec fix this guide calls for.
 
 A README fix only reaches NuGet.org with the next package version, so don't expect the NuGet page to change at merge time.
