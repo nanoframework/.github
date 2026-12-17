@@ -1,4 +1,4 @@
-[![.NET nanoFramework, supported by the .NET Foundation](https://raw.githubusercontent.com/nanoframework/Home/main/resources/readme/nf-readme-header.png)](https://nanoframework.net/?ref=readme)
+[![.NET nanoFramework, supported by the .NET Foundation](https://raw.githubusercontent.com/nanoframework/.github/main/nf-readme-header.png)](https://nanoframework.net/?ref=readme)
 
 [//]: # (OPTIONAL: only for repos with translated READMEs. Use absolute links, relative ones break on NuGet.)
 **English** · [{{Language}}](https://github.com/nanoframework/{{RepoName}}/blob/main/README.{{lang-code}}.md)
